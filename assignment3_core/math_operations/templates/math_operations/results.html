@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment #3 - Results</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+        .section {
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .original-values {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+        .calculations {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+        }
+        .final-result {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            font-weight: bold;
+            border-left: 5px solid #4caf50;
+        }
+        h3 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.3em;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li, ol li {
+            margin: 10px 0;
+            padding: 10px 15px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 3px solid #667eea;
+        }
+        ol {
+            padding-left: 0;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .back-link a {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+        .back-link a:hover {
+            transform: translateY(-2px);
+        }
+        .highlight {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Assignment #3 Python Script Result</h1>
+        
+        <div class="section original-values">
+            <h3>📋 Original Values:</h3>
+            <ul>
+                <li><strong>x:</strong> <span class="highlight">{{ original_x }}</span></li>
+                <li><strong>y:</strong> <span class="highlight">{{ original_y }}</span></li>
+                <li><strong>z:</strong> <span class="highlight">{{ original_z }}</span></li>
+            </ul>
+        </div>
+
+        <div class="section calculations">
+            <h3>🔄 Calculation Steps:</h3>
+            <ol>
+                <li><strong>Initial value of x:</strong> <span class="highlight">{{ original_x }}</span></li>
+                <li><strong>After x += y:</strong> <span class="highlight">{{ step1 }}</span></li>
+                <li><strong>After x -= z:</strong> <span class="highlight">{{ step2 }}</span></li>
+                <li><strong>After x *= y:</strong> <span class="highlight">{{ step3 }}</span></li>
+                <li><strong>After x %= z:</strong> <span class="highlight">{{ step4 }}</span></li>
+                <li><strong>After x /= z:</strong> <span class="highlight">{{ step5 }}</span></li>
+            </ol>
+        </div>
+
+        <div class="section final-result">
+            <h3>🏆 Final Result:</h3>
+            <p style="font-size: 1.2em;">
+                <strong>x + y + z is:</strong> 
+                <span class="highlight">{{ step5 }}</span> + 
+                <span class="highlight">{{ original_y }}</span> + 
+                <span class="highlight">{{ original_z }}</span> = 
+                <span class="highlight" style="font-size: 1.3em;">{{ final_result }}</span>
+            </p>
+        </div>
+
+        <div class="back-link">
+            <a href="{% url 'math_form' %}">🔄 Calculate Again</a>
+        </div>
+    </div>
+</body>
+</html>
